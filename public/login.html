@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+
+<body>
+    <form id="loginForm">
+        <input id="email" name="email" placeholder="Email" />
+        <input id="password" name="password" placeholder="Password" />
+
+        <button type="submit">Login</button>
+    </form>
+    <!-- <p id="errorMessage" style="color: red;"></p> -->
+
+    <p>Don't have an account</p>
+    <button type="button"><a href="index.html">Register</button></a>
+    <p id="message" style="color: green;"></p>
+
+    <script>
+        document.getElementById('loginForm').addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            const res = await fetch("api/auth/login", {
+
+                // POST means the content of the request will be displayed in the 
+                // url bar of browser
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+
+           
+            if (data.token) {
+                localStorage.setItem("token", data.token);
+                window.location.href = "profile.html"; // go to profile after login
+            }
+            document.getElementById("message").innerText = data.message || data.error;
+        })
+    </script>
+</body>

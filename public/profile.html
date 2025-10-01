@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile</title>
+</head>
+<body>
+  <h2>Profile</h2>
+  <button id="getProfile">Load Profile</button>
+  <pre id="output"></pre>
+
+  <script>
+    document.getElementById("getProfile").addEventListener("click", async () => {
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        document.getElementById("output").innerText = "No token found. Please login.";
+        return;
+      }
+
+      const res = await fetch("/api/auth/profile", {
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      });
+
+      const data = await res.json();
+      document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>

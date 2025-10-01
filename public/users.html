@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fetching users</title>
+</head>
+
+<body>
+    <button type="button" id="getUsers">See all usernames</button>
+    <ul id="userList"></ul>
+
+</body>
+
+<script>
+    document.getElementById('getUsers').onclick = async () => {
+
+        const res = await fetch("http://localhost:3000/users", {
+            method: 'GET',
+
+            // GET has no body
+        })
+        const data = await res.json()
+
+
+
+        document.getElementById("userList").textContent = JSON.stringify(data, null, 2)
+    }
+</script>
+
+</html>

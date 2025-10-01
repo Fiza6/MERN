@@ -1,0 +1,19 @@
+[
+  {
+    "id": 1,
+    "username": "fizi6",
+    "password": "12345"
+  },
+  {
+    "id": 2,
+    "username": "fiza",
+    "password": "$2b$07$bp81jKabse24H4/y.dO0J.OnmYqNRqpwYFhf0cpo09aNRrM/RIR/y",
+    "email": "fizibizi5@gmail.com"
+  },
+  {
+    "id": 3,
+    "username": "fiza678",
+    "password": "$2b$07$91iETcdBfZDXoxsi.VOm4u9iqLDr1xWKG2.W8eGxZjsGU1E6SRJDK",
+    "email": "fiza@gmail.com"
+  }
+]
